@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>报告详情 · 代码安全审计辅助工具</title>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5">
+  <script type="module" src="/assets/js/app.js?v=5"></script>
+</head>
+<body data-page="report">
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="代码安全审计辅助工具首页"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>代码安全审计<small>CODE AUDIT ASSISTANT</small></span></a>
+      <div class="nav-label">工作空间</div>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/"><span class="nav-symbol" aria-hidden="true">01</span>审计工作台</a>
+        <a href="/history"><span class="nav-symbol" aria-hidden="true">02</span>历史记录</a>
+        <a href="/report" aria-current="page"><span class="nav-symbol" aria-hidden="true">03</span>报告详情</a>
+      </nav>
+      <div class="sidebar-note"><span class="stage-badge">静态分析 · 人工复核</span><p>基于大语言模型的<br>代码安全审计辅助工具</p><small>软件工程毕业设计</small></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><span>工作空间 / <strong>报告详情</strong></span><span class="environment-tag">本地审计工作空间</span></header>
+      <main id="main" class="main-content" tabindex="-1">
+        <div class="page-heading"><div><p class="eyebrow">AUDIT REPORT</p><h1>报告详情</h1><p class="page-description">查看规则候选、判断依据及修复建议，结合业务上下文人工复核。</p></div><div class="heading-actions"><a class="btn btn-outline-primary" href="/history">返回历史记录</a><a class="btn btn-outline-primary" id="report-progress" hidden>查看任务进度</a><button class="btn btn-primary" id="report-refresh" type="button" hidden>刷新报告</button></div></div>
+        <div class="scope-notice"><span class="notice-mark" aria-hidden="true">i</span><div><strong>有限静态分析，候选与模型判断需人工复核；0 条发现不代表安全。</strong></div></div>
+        <p id="report-status" class="feedback" role="status" aria-live="polite" aria-atomic="true" data-state="info">请先从历史记录选择已完成任务。</p>
+        <div id="report-content" hidden aria-busy="false">
+          <section class="panel report-task" aria-labelledby="report-task-heading">
+            <div class="panel-heading"><h2 id="report-task-heading">任务信息</h2><span id="report-task-status" class="status-badge"></span></div>
+            <h3 id="report-task-name" class="task-title"></h3><dl id="report-task-meta" class="metadata-grid"></dl>
+            <p id="report-warning" class="feedback task-warning" data-state="warning" role="status" hidden></p>
+          </section>
+          <section class="report-summary" aria-labelledby="summary-heading">
+            <div class="section-heading"><div><h2 id="summary-heading">候选发现概览</h2><p>包含疑似误报；比例以全部候选为基数，筛选不改变统计。</p></div></div>
+            <p id="manual-progress" class="small-note manual-progress" role="status" aria-live="polite"></p>
+            <div class="summary-grid">
+              <article class="panel summary-total"><h3>候选发现总数</h3><p id="summary-total" class="summary-number"></p><small>全部规则候选</small></article>
+              <article class="panel"><h3>按判定分类</h3><dl id="summary-decision" class="distribution-list"></dl></article>
+              <article class="panel"><h3>按严重程度</h3><dl id="summary-severity" class="distribution-list"></dl></article>
+              <article class="panel"><h3>按类型</h3><dl id="summary-type" class="distribution-list"></dl></article>
+            </div>
+          </section>
+          <section aria-labelledby="findings-heading">
+            <div class="section-heading"><div><h2 id="findings-heading">候选发现明细</h2><p>展开查看代码、判断依据，并记录人工复核结论。</p></div><div class="filter-control"><label for="finding-filter">判定筛选</label><select id="finding-filter" class="form-control"><option value="all">全部候选</option><option value="high_risk">高风险</option><option value="review">待复核</option><option value="suppressed">疑似误报</option></select><label for="manual-filter">人工结论</label><select id="manual-filter" class="form-control"><option value="all">全部人工结论</option><option value="unreviewed">待复核</option><option value="confirmed">确认漏洞</option><option value="false_positive">标记误报</option></select></div></div>
+            <p id="findings-count" class="small-note" role="status" aria-live="polite"></p>
+            <div id="report-findings" class="findings-list"></div>
+          </section>
+        </div>
+        <noscript><p class="feedback" data-state="error">请启用 JavaScript 以读取报告内容。</p></noscript>
+      </main>
+      <footer class="page-footer"><span>代码安全审计辅助工具</span><span>有限静态分析 · 报告仅作为人工审计的辅助依据</span></footer>
+    </div>
+  </div>
+</body>
+</html>

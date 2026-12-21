@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>工作台 · 代码安全审计辅助工具</title>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5">
+  <script type="module" src="/assets/js/app.js?v=5"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="代码安全审计辅助工具首页"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>代码安全审计<small>CODE AUDIT ASSISTANT</small></span></a>
+      <div class="nav-label">工作空间</div>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/" aria-current="page"><span class="nav-symbol" aria-hidden="true">01</span>审计工作台</a>
+        <a href="/history"><span class="nav-symbol" aria-hidden="true">02</span>历史记录</a>
+        <a href="/report"><span class="nav-symbol" aria-hidden="true">03</span>报告详情</a>
+      </nav>
+      <div class="sidebar-note"><span class="stage-badge">静态分析 · 人工复核</span><p>基于大语言模型的<br>代码安全审计辅助工具</p><small>软件工程毕业设计</small></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><span>工作空间 / <strong>审计工作台</strong></span><span class="environment-tag">本地审计工作空间</span></header>
+      <main id="main" class="main-content" tabindex="-1">
+        <div class="page-heading"><div><p class="eyebrow">AUDIT WORKSPACE</p><h1>审计工作台</h1><p class="page-description">上传源码 → 规则分析 → 可选模型复核 → 查看报告</p></div></div>
+        <div class="scope-notice"><span class="notice-mark" aria-hidden="true">i</span><div><strong>仅静态分析，不执行代码；候选需人工复核，0 条发现不代表安全。</strong></div></div>
+        <section id="task-panel" class="panel progress-panel" aria-labelledby="task-heading" hidden>
+          <div class="panel-heading"><h2 id="task-heading" tabindex="-1">任务进度</h2><span id="task-state" class="status-badge">等待查询</span></div>
+          <p id="task-status" class="feedback" role="status" aria-live="polite" aria-atomic="true" data-state="loading">正在查询任务…</p>
+          <div class="progress-heading"><strong id="task-identity"></strong><span id="task-progress-text">等待进度数据</span></div>
+          <progress id="task-progress" max="100" aria-label="任务处理进度"></progress>
+          <dl id="task-meta" class="metadata-grid" aria-busy="false"></dl>
+          <p id="task-warning" class="feedback task-warning" data-state="warning" role="status" hidden></p>
+          <div class="task-actions">
+            <button id="task-retry" class="btn btn-outline-primary" type="button" disabled>自动查询中…</button>
+            <a id="task-report" class="btn btn-primary" hidden>查看审计报告</a>
+            <a id="task-permalink" class="text-link" hidden>任务进度链接</a>
+            <a class="text-link" href="/history">查看历史记录</a>
+            <a class="text-link" href="/">新建另一任务</a>
+          </div>
+          <p class="small-note progress-note">每 1.5 秒串行查询，最多等待 15 分钟；刷新可恢复，查询失败可重试，无需重新上传。</p>
+        </section>
+        <section class="panel upload-panel" aria-labelledby="upload-heading">
+          <div class="panel-heading"><h2 id="upload-heading">新建审计</h2><span class="neutral-badge">PHP / Python / ZIP</span></div>
+          <p id="upload-availability" class="feedback" role="status" aria-live="polite" aria-atomic="true" data-state="loading">正在读取配置，暂不能提交…</p>
+          <button id="config-retry" class="btn btn-outline-primary btn-sm" type="button" hidden disabled>重新读取配置</button>
+          <form id="audit-form" aria-describedby="upload-note" aria-busy="false">
+            <fieldset id="upload-fields" disabled>
+              <legend class="visually-hidden">审计任务设置</legend>
+              <div class="form-field"><label for="task-name">任务名称 <span class="small-note">选填，最多 100 字</span></label><input class="form-control" id="task-name" name="name" type="text" maxlength="100" autocomplete="off" placeholder="例如：登录模块复核"></div>
+              <div class="upload-zone">
+                <label for="source-file">选择源文件或 ZIP 项目包</label>
+                <input class="form-control" type="file" id="source-file" name="file" accept=".php,.py,.zip" required aria-describedby="upload-note file-status">
+                <p id="upload-note" class="small-note">仅支持 UTF-8 的 .php、.py 或 .zip。上传 ≤ 5 MiB；单源码 ≤ 256 KiB；ZIP 最多 50 个源码文件、源码总量 ≤ 2 MiB。格式及限额以服务端校验为准。</p>
+                <p id="file-status" class="small-note" role="status">尚未选择文件。</p>
+              </div>
+              <div class="form-field"><label for="audit-mode">分析模式</label><select class="form-control" id="audit-mode" name="mode" aria-describedby="mode-note llm-config-note local-config-note"><option value="rule" selected>仅规则分析（默认）</option><option id="hybrid-option" value="hybrid" disabled>规则 + 模型辅助复核</option></select></div>
+              <p id="mode-note" class="small-note">规则模式不外发源码；模型仅辅助复核规则候选。</p>
+              <p id="llm-config-note" class="small-note" role="status">正在读取 LLM 配置状态。</p>
+              <div id="hybrid-consent-panel" class="consent-panel" hidden>
+                <p><strong>候选上下文将外发到你配置的模型服务</strong>，可能包含敏感源码。请确认有权发送，并了解该服务的数据处理政策。</p>
+                <label class="check-label" for="hybrid-consent"><input type="checkbox" id="hybrid-consent" disabled>我同意外发候选上下文供模型辅助复核</label>
+              </div>
+            </fieldset>
+            <button class="btn btn-primary audit-button" id="audit-submit" type="submit" disabled>开始审计</button>
+          </form>
+          <p id="local-config-note" class="small-note">数据库与可选 LLM 在项目根目录 config.env 配置；模型使用 LLM_BASE_URL、LLM_MODEL、LLM_API_KEY。修改后重启服务并重新读取配置，密钥不在网页填写。</p>
+          <p id="upload-status" class="feedback upload-feedback" role="status" aria-live="polite" aria-atomic="true" data-state="info">选择文件后开始审计。</p>
+          <div id="upload-recovery" class="task-actions" hidden><a class="text-link" href="/history">先核对历史记录</a><a class="text-link" href="/">已核对历史，返回新建</a></div>
+        </section>
+        <noscript><p class="feedback" data-state="error">请启用 JavaScript 以提交任务、查询进度与读取真实数据。</p></noscript>
+      </main>
+      <footer class="page-footer"><span>代码安全审计辅助工具</span><span>有限静态分析 · 结果需人工复核</span></footer>
+    </div>
+  </div>
+</body>
+</html>

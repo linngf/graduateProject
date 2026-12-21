@@ -1,0 +1,18 @@
+# 本地密钥与配置（不要提交）
+config.env
+
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 其他
+*.log
+.DS_Store
+Thumbs.db
